@@ -1,0 +1,67 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "bytes",
+						"name": "metadata",
+						"type": "bytes"
+					},
+					{
+						"internalType": "bytes",
+						"name": "message",
+						"type": "bytes"
+					}
+				],
+				"name": "process",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Deployed on Arbitrum to consume rating data for LTV calculations  Security Considerations: - Origin verification: Only accepts messages from authorized Ethereum sender - Replay protection: Built into Hyperlane's messageId system - Stale data handling: Rejects ratings older than MAX_RATING_AGE blocks - Access control: Only Hyperlane Mailbox can call handle()",
+			"kind": "dev",
+			"methods": {},
+			"title": "RatingConsumer",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"notice": "Receives cross-chain borrower ratings from Ethereum via Hyperlane",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Rating_Consumer_Contract.sol": "IMailbox"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Rating_Consumer_Contract.sol": {
+			"keccak256": "0xc29c2916f87fd887f4c025c2caacd3ca6488a05f7ddbc16e5bd25ed9a51ed198",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ae04c4f610a92213e375f2113705359b149352762297b3110ac70123d68d42bb",
+				"dweb:/ipfs/QmPLtPSRdfC2e65DrNNRn96U3cExdreDYAzgeovSpMBo7i"
+			]
+		}
+	},
+	"version": 1
+}

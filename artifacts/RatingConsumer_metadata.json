@@ -1,0 +1,394 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_mailbox",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "_authorizedSender",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "blockNumber",
+						"type": "uint256"
+					}
+				],
+				"name": "RatingUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "attemptedBlockNumber",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "currentBlockNumber",
+						"type": "uint256"
+					}
+				],
+				"name": "StaleRatingRejected",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint32",
+						"name": "origin",
+						"type": "uint32"
+					},
+					{
+						"indexed": false,
+						"internalType": "bytes32",
+						"name": "sender",
+						"type": "bytes32"
+					}
+				],
+				"name": "UnauthorizedSenderRejected",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "ETHEREUM_DOMAIN",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_RATING_AGE",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "authorizedSender",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "borrowerRatings",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "blockNumber",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "exists",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					}
+				],
+				"name": "getBorrowerLTV",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "ltv",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					}
+				],
+				"name": "getBorrowerRating",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "blockNumber",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "exists",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint32",
+						"name": "_origin",
+						"type": "uint32"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "_sender",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "bytes",
+						"name": "_messageBody",
+						"type": "bytes"
+					}
+				],
+				"name": "handle",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					}
+				],
+				"name": "isRatingStale",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "mailbox",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "_newSender",
+						"type": "bytes32"
+					}
+				],
+				"name": "updateAuthorizedSender",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"constructor": {
+					"params": {
+						"_authorizedSender": "Address of Rating Sender on Ethereum (as bytes32)  Deployment Notes: - Arbitrum Mailbox: Get from https://docs.hyperlane.xyz/docs/reference/contract-addresses - Convert Ethereum sender address: Use TypeCasts.addressToBytes32()",
+						"_mailbox": "Address of Hyperlane Mailbox on Arbitrum"
+					}
+				},
+				"getBorrowerLTV(address)": {
+					"params": {
+						"borrower": "Address of the borrower"
+					},
+					"returns": {
+						"ltv": "Loan-to-Value ratio in basis points (e.g., 7500 = 75%)  LTV Tiers: - Rating 80-100: 75% LTV (high creditworthiness) - Rating 50-79:  60% LTV (medium creditworthiness) - Rating 0-49:   40% LTV (low creditworthiness) - No rating:     40% LTV (conservative default)  Additional Staleness Check: - If rating is older than MAX_RATING_AGE, treat as non-existent"
+					}
+				},
+				"getBorrowerRating(address)": {
+					"params": {
+						"borrower": "Address of the borrower"
+					},
+					"returns": {
+						"blockNumber": "Block number when recorded",
+						"exists": "Whether rating exists",
+						"score": "Rating score (0-100)",
+						"timestamp": "When rating was recorded on Arbitrum"
+					}
+				},
+				"handle(uint32,bytes32,bytes)": {
+					"params": {
+						"_messageBody": "Encoded message containing (address borrower, uint8 score, uint256 blockNumber)  Security Checks: 1. onlyMailbox: Ensures call originates from Hyperlane Mailbox 2. Origin verification: Confirms message is from Ethereum 3. Sender verification: Validates sender is authorized Rating Sender contract 4. Staleness check: Rejects ratings from blocks too far in the past",
+						"_origin": "Domain ID of the origin chain",
+						"_sender": "Address of sender on origin chain (as bytes32)"
+					}
+				},
+				"isRatingStale(address)": {
+					"params": {
+						"borrower": "Address of the borrower"
+					},
+					"returns": {
+						"_0": "isStale True if rating is older than MAX_RATING_AGE blocks"
+					}
+				},
+				"updateAuthorizedSender(bytes32)": {
+					"details": "In production, add proper access control (Ownable, multisig, etc.)",
+					"params": {
+						"_newSender": "New authorized sender address as bytes32"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"getBorrowerLTV(address)": {
+					"notice": "Calculates Loan-to-Value ratio based on borrower's credit rating"
+				},
+				"getBorrowerRating(address)": {
+					"notice": "Retrieves full rating data for a borrower"
+				},
+				"handle(uint32,bytes32,bytes)": {
+					"notice": "Handles incoming cross-chain messages from Hyperlane"
+				},
+				"isRatingStale(address)": {
+					"notice": "Checks if a borrower's rating is stale"
+				},
+				"updateAuthorizedSender(bytes32)": {
+					"notice": "Updates the authorized sender address (governance function)"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Rating_Consumer_Contract.sol": "RatingConsumer"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Rating_Consumer_Contract.sol": {
+			"keccak256": "0xc29c2916f87fd887f4c025c2caacd3ca6488a05f7ddbc16e5bd25ed9a51ed198",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ae04c4f610a92213e375f2113705359b149352762297b3110ac70123d68d42bb",
+				"dweb:/ipfs/QmPLtPSRdfC2e65DrNNRn96U3cExdreDYAzgeovSpMBo7i"
+			]
+		}
+	},
+	"version": 1
+}

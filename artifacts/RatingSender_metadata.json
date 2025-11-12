@@ -1,0 +1,476 @@
+{
+	"compiler": {
+		"version": "0.8.19+commit.7dd6d404"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_mailbox",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "_ratingConsumer",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "address[]",
+						"name": "_initialRaters",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "bytes32",
+						"name": "newConsumer",
+						"type": "bytes32"
+					}
+				],
+				"name": "ConsumerUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "rater",
+						"type": "address"
+					}
+				],
+				"name": "RaterAdded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "rater",
+						"type": "address"
+					}
+				],
+				"name": "RaterRemoved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "messageId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "blockNumber",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "rater",
+						"type": "address"
+					}
+				],
+				"name": "RatingSent",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "ARBITRUM_DOMAIN",
+				"outputs": [
+					{
+						"internalType": "uint32",
+						"name": "",
+						"type": "uint32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MIN_RATING_INTERVAL",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "rater",
+						"type": "address"
+					}
+				],
+				"name": "addRater",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "authorizedRaters",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "lastRatingSubmission",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "mailbox",
+				"outputs": [
+					{
+						"internalType": "contract IMailbox",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					}
+				],
+				"name": "quoteRating",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "fee",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "ratingConsumer",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "rater",
+						"type": "address"
+					}
+				],
+				"name": "removeRater",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "borrowers",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint8[]",
+						"name": "scores",
+						"type": "uint8[]"
+					}
+				],
+				"name": "submitBatchRatings",
+				"outputs": [
+					{
+						"internalType": "bytes32[]",
+						"name": "messageIds",
+						"type": "bytes32[]"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"internalType": "uint8",
+						"name": "score",
+						"type": "uint8"
+					}
+				],
+				"name": "submitRating",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "messageId",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "_newConsumer",
+						"type": "bytes32"
+					}
+				],
+				"name": "updateConsumer",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "withdrawETH",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"addRater(address)": {
+					"params": {
+						"rater": "Address to authorize"
+					}
+				},
+				"constructor": {
+					"params": {
+						"_initialRaters": "Array of initial authorized rater addresses  Deployment Notes: - Ethereum Mailbox: 0xc005dc82818d67AF737725bD4bf75435d065D239 (check latest) - Convert Arbitrum consumer: TypeCasts.addressToBytes32() - Add trusted raters (could be oracle addresses, multisig, DAO contracts)",
+						"_mailbox": "Address of Hyperlane Mailbox on Ethereum",
+						"_ratingConsumer": "Address of Rating Consumer on Arbitrum (as bytes32)"
+					}
+				},
+				"quoteRating(address,uint8)": {
+					"params": {
+						"borrower": "Address of the borrower",
+						"score": "Rating score"
+					},
+					"returns": {
+						"fee": "Amount of ETH required to cover cross-chain delivery  Usage: uint256 fee = ratingSender.quoteRating(borrowerAddr, 85); ratingSender.submitRating{value: fee}(borrowerAddr, 85);"
+					}
+				},
+				"removeRater(address)": {
+					"params": {
+						"rater": "Address to deauthorize"
+					}
+				},
+				"submitBatchRatings(address[],uint8[])": {
+					"params": {
+						"borrowers": "Array of borrower addresses",
+						"scores": "Array of corresponding rating scores"
+					},
+					"returns": {
+						"messageIds": "Array of message IDs for each submission  Note: Gas efficient for multiple submissions, but total IGP fee must be sufficient for all messages (use quoteBatchRatings)"
+					}
+				},
+				"submitRating(address,uint8)": {
+					"params": {
+						"borrower": "Address of the borrower being rated",
+						"score": "Credit rating score (0-100)"
+					},
+					"returns": {
+						"messageId": "Unique identifier for the cross-chain message  Security Features: - Access control: Only authorized raters - Rate limiting: Prevents spam submissions - Input validation: Score range and address checks - Replay protection: Inherent in Hyperlane (messageId uniqueness)  Gas Considerations: - Caller must provide sufficient ETH to cover Hyperlane IGP fees - Use quoteDispatch() to get accurate fee estimate before calling"
+					}
+				},
+				"transferOwnership(address)": {
+					"params": {
+						"newOwner": "Address of new owner"
+					}
+				},
+				"updateConsumer(bytes32)": {
+					"params": {
+						"_newConsumer": "New consumer address as bytes32"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"addRater(address)": {
+					"notice": "Adds a new authorized rater"
+				},
+				"quoteRating(address,uint8)": {
+					"notice": "Quotes the fee required to send a rating message"
+				},
+				"removeRater(address)": {
+					"notice": "Removes an authorized rater"
+				},
+				"submitBatchRatings(address[],uint8[])": {
+					"notice": "Batch submit multiple ratings in a single transaction"
+				},
+				"submitRating(address,uint8)": {
+					"notice": "Submits a credit rating for a borrower and sends it cross-chain"
+				},
+				"transferOwnership(address)": {
+					"notice": "Transfers contract ownership"
+				},
+				"updateConsumer(bytes32)": {
+					"notice": "Updates the Rating Consumer contract address on Arbitrum"
+				},
+				"withdrawETH()": {
+					"notice": "Emergency withdraw of stuck ETH (for refunds, etc.)"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Rating_Sender_Contract.sol": "RatingSender"
+		},
+		"evmVersion": "paris",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Rating_Sender_Contract.sol": {
+			"keccak256": "0x44f9a3e6e72098177b71e08c95a3420ff1f6e4bbc76ddc454be81c7e04fe87d3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4b7f9f57250af689115b2570ab0c6762999453dfbbe1b4e45d1460a3a15b024f",
+				"dweb:/ipfs/QmU1jaqz96jFBQuFk4vc4drATBwx7k8AnZqCax43oyppke"
+			]
+		}
+	},
+	"version": 1
+}
